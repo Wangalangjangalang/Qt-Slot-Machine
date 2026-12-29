@@ -1,0 +1,571 @@
+﻿Algo Project Pseudocode
+
+
+STATE
+
+
+INTEGER n1, n2 n3, n4, n5, n6, n7, n8, n9, n10, n11, n12, n13, n14, n15, n16
+INTEGER balanceValue
+INTEGER betValue
+INTEGER payoutValue
+INTEGER multiplier
+constant INTEGER wheelSize = 22
+VECTOR mainArray()
+VECTOR wheel1()
+VECTOR wheel2()
+VECTOR wheel3()
+m_tickTimer1 → interval = 50 milliseconds
+m_tickTimer2 → interval = 50 milliseconds
+m_tickTimer3 → interval = 50 milliseconds
+
+
+CONNECT m_tickTimer1 to tickWheel1()
+CONNECT m_tickTimer2 to tickWheel2()
+CONNECT m_tickTimer3 to tickWheel3()
+
+
+
+
+
+
+ON STARTUP
+initialize()
+
+
+FUNCTION initialize()
+n1 = 9
+n2 = 9
+n3 = 9
+n4 = 9
+n5 = 9
+n6 = 6
+n7 = 6
+n8 = 6
+n9 = 6
+n10 = 3
+n11 = 3
+n12 = 3
+n13 = 3
+n14 = 3
+n15 = 1
+n16 = 1
+
+
+SET MainWindow verticalSlider value TO 9
+SET MainWindow verticalSlider_2 value TO 9
+SET MainWindow verticalSlider_3 value TO 9
+SET MainWindow verticalSlider_4 value TO 9
+SET MainWindow verticalSlider_5 value TO 9
+SET MainWindow verticalSlider_6 value TO 6
+SET MainWindow verticalSlider_7 value TO 6
+SET MainWindow verticalSlider_8 value TO 6
+SET MainWindow verticalSlider_9 value TO 6
+SET MainWindow verticalSlider_10 value TO 3
+SET MainWindow verticalSlider_11 value TO 3
+SET MainWindow verticalSlider_12 value TO 3
+SET MainWindow verticalSlider_13 value TO 3
+SET MainWindow verticalSlider_14 value TO 3
+SET MainWindow verticalSlider_15 value TO 1
+SET MainWindow verticalSlider_16 value TO 1
+
+
+balanceValue = 100
+betValue = 5
+payoutValue = 0
+multiplier = 1
+
+
+SETUP VECTOR mainArray()
+updateWeightDisplays()
+
+
+
+
+
+
+VECTOR mainArray()
+CONSISTS OF ELEMENTS:
+{🍒, FREQUENCY IN ARRAY = n1}
+{🍓, FREQUENCY IN ARRAY = n2}
+{🔔, FREQUENCY IN ARRAY = n3}
+{🌿, FREQUENCY IN ARRAY = n4}
+{🍋, FREQUENCY IN ARRAY = n5}
+{🪙, FREQUENCY IN ARRAY = n6}
+{🍸, FREQUENCY IN ARRAY = n7}
+{🍎, FREQUENCY IN ARRAY = n8}
+{❤️, FREQUENCY IN ARRAY = n9}
+{🍇, FREQUENCY IN ARRAY = n10}
+{💎, FREQUENCY IN ARRAY = n11}
+{🍊, FREQUENCY IN ARRAY = n12}
+{💰, FREQUENCY IN ARRAY = n13}
+{7️⃣, FREQUENCY IN ARRAY = n14}
+{❓️, FREQUENCY IN ARRAY = n15}
+{🍉, FREQUENCY IN ARRAY = n16}
+
+
+
+
+//Creates a pool consisting of elements: 🍒, 🍓, 🔔, 🌿, 🍋, 🪙, 🍸, 🍎, ❤️, 🍇, 💎, 🍊, 💰, 7️⃣, ❓️, and 🍉; with frequencies n1, n2, n3,..., and n16 respectively
+
+
+
+
+VECTOR wheel1()
+
+
+NUMBER OF ELEMENTS = wheelSize
+
+
+pool = mainArray()
+
+
+IF (pool is empty OR wheelSize<=0),
+THEN RETURN wheel
+
+
+FOR (INTEGER i = 0, and i < wheelSize; INCREMENT i)
+ADD RANDOM Element from pool to wheel1()
+RETURN wheel
+
+
+//Sets the mainArray() as the pool to take elements from, and wheel1() takes random elements from the pool until it is full (when there are already 22/wheelSize number of elements).
+
+
+
+
+VECTOR wheel2()
+
+
+NUMBER OF ELEMENTS = wheelSize
+
+
+pool = mainArray()
+
+
+IF (pool is empty OR wheelSize<=0), THEN RETURN wheel
+
+
+FOR (INTEGER i = 0, and i < wheelSize; increment i)
+ADD RANDOM Element from pool to wheel2()
+RETURN wheel
+
+
+
+
+
+
+VECTOR wheel3()
+
+
+NUMBER OF ELEMENTS = wheelSize
+
+
+pool = mainArray()
+
+
+IF (pool is empty OR wheelSize<=0), THEN RETURN wheel
+
+
+FOR (INTEGER i = 0, and i < wheelSize; increment i)
+ADD RANDOM Element from pool to wheel3()
+RETURN wheel
+
+
+
+
+
+
+
+
+FUNCTION roll()
+    changeSymbolWeight()
+IF wheel1() is empty OR wheel2() is empty OR wheel3() is empty
+CLEAR s1
+CLEAR s2
+CLEAR s3
+                multiplier = 1
+                RETURN
+
+
+
+
+
+
+s1 = RANDOM symbol from wheel1()
+s2 = RANDOM symbol from wheel2()
+s3 = RANDOM symbol from wheel3()
+
+
+IF s1 is EQUIVALENT to s2 AND s2is EQUIVALENT to s3
+        MATCHING Symbols = s1
+
+
+ELSE IF s1 is EQUIVALENT to s2 OR s1 is EQUIVALENT to s3
+        MATCHING Symbols = s1
+
+
+ELSE IF s2 is EQUIVALENT to s3
+        MATCHING Symbols = s2
+
+
+IF there are no MATCHING Symbols
+THEN multiplier is 1
+ELSE multiplier = multiplier for frequency of MATCHING Symbols
+//Multiplier formula ^
+
+
+//Picks random elements from wheel1(), wheel2(), and wheel3() and selects them to be s1, s2, and s3 respectively. If s1, s2, and s3 are the same symbol, the program will use the weight of s1 in the multiplier formula. If s1, s2, and s3 do not all match but s1 matches with either s2 or s3, then the program will use the weight of s1 for the multiplier formula, and if s1 doesn’t match with anything, but s2 matches with s3, then the program will use the weight of s2 in the multiplier formula. However, if none of the symbols matches, then the multiplier will equal 1.
+
+
+multiplier for frequency of MATCHING Symbols = (10 + FREQUENCY IN ARRAY of MATCHING Symbols - 1)/FREQUENCY IN ARRAY of MATCHING Symbols
+
+
+//FREQUENCY IN ARRAY = weight
+
+
+
+
+
+
+
+
+FUNCTION bet()
+balanceValue = balanceValue - betValue
+
+
+FUNCTION payout()
+
+
+IF s1 is not empty AND s1 is EQUIVALENT to s2 AND s2 is EQUIVALENT to s3
+THEN payoutValue = 100 * multiplier
+
+
+ELSE IF s1 is not empty AND (s1 is EQUIVALENT to s2 OR s1 is EQUIVALENT to s3 OR (s2 is NOT empty AND s2 is EQUIVALENT to s3))
+THEN payoutValue = 15 * multiplier
+
+
+ELSE payoutValue = 0
+
+
+balanceValue = balanceValue + payoutValue
+
+
+//Determines the payout at the end of the roll. If there are 3 matching symbols, then the payout is 100*multiplier of matching symbols. If there are 2 matching symbols, then the payout is 15*multiplier of matching symbols. However, if there are no matching symbols, the payout is zero.
+
+
+
+
+FUNCTION onSpinClicked()
+IF wheel1() is spinning OR wheel2() is spinning OR wheel3() is spinning,
+THEN RETURN
+
+
+IF balanceValue < betValue,
+THEN RETURN
+TRIGGER pop-up saying “Insufficient bet”
+
+
+bet()
+roll()
+
+
+IF wheel1() is EMPTY OR wheel2() is EMPTY OR wheel3() is EMPTY
+THEN RETURN
+
+
+DISABLE Spin Button
+SET wheel1() is spinning to TRUE
+SET wheel2() is spinning to TRUE
+SET wheel3() is spinning to TRUE
+
+
+START m_tickTimer1
+START m_tickTimer2
+START m_tickTimer3
+
+
+after 600 milliseconds, stopWheel1()
+after 1050 milliseconds, stopWheel2()
+after 1500 milliseconds, stopWheel3()
+
+
+//Determines what happens when the “Spin” button is clicked. When wheel1(), wheel2(), or wheel3() is spinning, then the “Spin” button doesn't do anything upon clicking. The same happens when the user's balance is less than the betting price or when either wheels are empty. Otherwise, the wheels start spinning and timers are set for each wheel. When the wheels are spinning, they cycle through their respective vectors with the top, middle, and bottom rows displaying the symbols the wheels are cycling on. After the set time for each wheel, their respective timers are stopped according to their respective set times. After that, the stopWheel…() functions are activated which snap the current symbols to a predetermined set of symbols (s1, s2, s3 for the middle rows, the symbols before them for the top rows, and the symbols after them in the vectors for the bottom rows).
+
+
+
+
+
+
+FUNCTION stopWheel1()
+STOP m_tickTimer1
+SET wheel1() is spinning to FALSE
+IF (wheel1() is NOT empty)
+SET middle row symbol to s1
+SET top row symbol to symbol before s1
+SET bottom row symbol to symbol after s1
+finishSpin()
+
+
+
+
+
+
+FUNCTION stopWheel2()
+STOP m_tickTimer2
+SET wheel2() is spinning to FALSE
+IF (wheel2() is NOT empty)
+SET middle row symbol to s2
+SET top row symbol to symbol before s2
+SET bottom row symbol to symbol after s2
+finishSpin()
+
+
+
+
+
+
+FUNCTION stopWheel3()
+STOP m_tickTimer1
+SET wheel3() is spinning to FALSE
+IF (wheel3() is NOT empty)
+SET middle row symbol to s3
+SET top row symbol to symbol before s3
+SET bottom row symbol to symbol after s3
+finishSpin()
+
+
+FUNCTION tickWheel1()
+IF wheel1() is empty
+THEN RETURN
+CYCLE through wheel1() elements
+
+
+
+
+
+
+FUNCTION tickWheel2()
+IF wheel2() is empty
+THEN RETURN
+CYCLE through wheel2() elements
+
+
+
+
+
+
+
+
+FUNCTION tickWheel3()
+IF wheel3() is empty
+THEN RETURN
+CYCLE through wheel3() elements
+
+
+
+
+
+
+
+
+
+
+
+
+FUNCTION updateWeightDisplays()
+DISPLAY on MainWindow lcdNumber the value of (n1*100)/total
+DISPLAY on MainWindow lcdNumber_2 the value of (n2*100)/total
+DISPLAY on MainWindow lcdNumber_3 the value of (n3*100)/total
+DISPLAY on MainWindow lcdNumber_4 the value of (n4*100)/total
+DISPLAY on MainWindow lcdNumber _5 the value of (n5*100)/total
+DISPLAY on MainWindow lcdNumber_6 the value of (n6*100)/total
+DISPLAY on MainWindow lcdNumber_7 the value of (n7*100)/total
+DISPLAY on MainWindow lcdNumber_8 the value of (n8*100)/total
+DISPLAY on MainWindow lcdNumber_9 the value of (n9*100)/total
+DISPLAY on MainWindow lcdNumber_10 the value of (n10*100)/total
+DISPLAY on MainWindow lcdNumber_11 the value of (n11*100)/total
+DISPLAY on MainWindow lcdNumber_12 the value of (n12*100)/total
+DISPLAY on MainWindow lcdNumber_13 the value of (n13*100)/total
+DISPLAY on MainWindow lcdNumber_14 the value of (n14*100)/total
+DISPLAY on MainWindow lcdNumber_15 the value of (n15*100)/total
+DISPLAY on MainWindow lcdNumber_16 the value of (n16*100)/total
+
+
+
+
+DISPLAY on MainWindow lcdNumber_17 the value of ((n1*100)/total)*(n1*100)/total)*(n1*100)/total)/10000
+DISPLAY on MainWindow lcdNumber_18 the value of ((n2*100)/total)*(n2*100)/total)*(n2*100)/total)/10000
+DISPLAY on MainWindow lcdNumber_19 the value of ((n3*100)/total)*(n3*100)/total)*(n3*100)/total)/10000
+DISPLAY on MainWindow lcdNumber_20 the value of ((n4*100)/total)*(n4*100)/total)*(n4*100)/total)/10000
+DISPLAY on MainWindow lcdNumber_21 the value of ((n5*100)/total)*(n5*100)/total)*(n5*100)/total)/10000
+DISPLAY on MainWindow lcdNumber_22 the value of ((n6*100)/total)*(n6*100)/total)*(n6*100)/total)/10000
+DISPLAY on MainWindow lcdNumber_23 the value of ((n7*100)/total)*(n7*100)/total)*(n7*100)/total)/10000
+DISPLAY on MainWindow lcdNumber_24 the value of ((n8*100)/total)*(n8*100)/total)*(n8*100)/total)/10000
+DISPLAY on MainWindow lcdNumber_25 the value of ((n9*100)/total)*(n9*100)/total)*(n9*100)/total)/10000
+DISPLAY on MainWindow lcdNumber_26 the value of ((n10*100)/total)*(n10*100)/total)*(n10*100)/total)/10000
+DISPLAY on MainWindow lcdNumber_27 the value of ((n11*100)/total)*(n11*100)/total)*(n11*100)/total)/10000
+DISPLAY on MainWindow lcdNumber_28 the value of ((n12*100)/total)*(n12*100)/total)*(n12*100)/total)/10000
+DISPLAY on MainWindow lcdNumber_29 the value of ((n13*100)/total)*(n13*100)/total)*(n13*100)/total)/10000
+DISPLAY on MainWindow lcdNumber_30 the value of ((n14*100)/total)*(n14*100)/total)*(n14*100)/total)/10000
+DISPLAY on MainWindow lcdNumber_31 the value of ((n15*100)/total)*(n15*100)/total)*(n15*100)/total)/10000
+DISPLAY on MainWindow lcdNumber_32 the value of ((n16*100)/total)*(n16*100)/total)*(n16*100)/total)/10000
+
+
+DISPLAY on MainWindow lcdNumber_33 the value of betValue
+
+
+
+
+//Displays the probability of getting each symbol, jackpot from each symbol, and the betting price upon rolling on the LCDs under the sliders in the MainWindow ui
+
+
+FUNCTION changeSymbolWeights()
+n1 = MainWindow verticalSlider value
+n2 = MainWindow verticalSlider_2 value
+n3 = MainWindow verticalSlider_3 value
+n4 = MainWindow verticalSlider_4 value
+n5 = MainWindow verticalSlider_5 value
+n6 = MainWindow verticalSlider_6 value
+n7 = MainWindow verticalSlider_7 value
+n8 = MainWindow verticalSlider_8 value
+n9 = MainWindow verticalSlider_9 value
+n10 = MainWindow verticalSlider_10 value
+n11 = MainWindow verticalSlider_11 value
+n12 = MainWindow verticalSlider_12 value
+n13 = MainWindow verticalSlider_13 value
+n14 = MainWindow verticalSlider_14 value
+n15 = MainWindow verticalSlider_15 value
+n16 = MainWindow verticalSlider_16 value
+
+
+betValue = MainWindow horizontalSlider value
+
+
+SETUP VECTOR mainArray()
+updateWeightDisplays()
+
+
+//Enables the user to change the weight of each symbol and the betting price using sliders
+
+
+
+
+FUNCTION onSettingsClicked()
+OPEN Dialog to enter password
+IF entered password = “password”
+THEN show MainWindow ui
+
+
+FUNCTION finishSpin()
+IF wheel1() is spinning OR wheel2() is spinning OR wheel3() is spinning
+THEN RETURN
+payout()
+
+
+
+
+
+
+/*This code was made with the help of Google Gemini
+The following are the prompts used to aid this project:
+
+
+
+
+(code) "im trying to make a working slot machine in qt using c++ and im trying to populate the vector mainArray() with n1 number of the cherry emoji symbol. how do i do that and where do i put the new code"
+
+
+
+
+"these are the symbols i want to use
+🍒, 🍓, 🔔, 🌿, 🍋, 🪙, 🍸, 🍎, ❤️, 🍇, 💎, 🍊, 💰, 7️⃣, ❓️, 🍉"
+
+
+
+
+"how do i populate the vector wheel1() with randomly-picked elements from mainArray() using QRandomGenerate"
+
+
+
+
+"how do you create a roll() function that gives you a large payout of 100 multiplied by a multiplier depending on the symbols you jackpotted (rarer symbols have higher multipliers) if you jackpotted, and a smaller payout of 15 multiplied by the same multiplier if you get two matching symbols, with no matching symbols yielding nothing"
+
+
+
+
+"undeclared use of m_balanceValue"
+
+
+
+
+"there are several errors in this code below (code) "
+
+
+
+
+"could you code the ui for this using QPushButton and QTimer, creating three wheels (each wheel displays wheel1(), wheel2(), and wheel3() respectively). There are two buttons: the Spin button (which activates roll() and payout()) --when roll is activated, all wheels start spinning at the same time, with wheel1() stopping after 0.6 seconds, wheel2() stopping after 1.05s, and wheel3() stopping after 1.5s; and the settings button, which when pressed, a window pops up, prompting the user to enter the password "password", in which when "password" is entered, the window password entering window will close and the mainwindow.ui window with all the vertical sliders to change the frequency of each symbol will appear""
+
+
+
+
+"no member named timeout in qpushbutton"
+
+
+
+
+"(code) " --- this is to check for errors
+
+
+
+
+"(code)
+why doesnt my lcd displays display anything"
+
+
+
+
+"could you show me what the full codes in each file looks like"
+
+
+
+
+"(code) some lcds display 0 despite their respective sliders being well above zero"
+
+
+
+
+"why are the question mark and watermelon percentages always higher than the other symbol percentages when all the sliders are set to maximum"
+
+
+
+
+"(code) sometimes the lcds dont display the correct percentages (as in sometimes, when the slider value is set to 0, the lcd output is more than 0) "
+
+
+
+
+"could you perhaps tweak the ui a bit so that it displays three wheels that display 3 symbols each with the middle symbols at the end of the spinning being the symbols that determine the payout"
+
+
+
+
+"what does the full mainwindow.cpp code look like with all the aforementioned changes"
+
+
+
+
+"why doesn't pressing the pseudocode button do anything
+(code) "
+
+
+
+
+"why doesnt it do anything if it is only connected to on_pushButton_2_clicked(0"
+
+
+
+
+"where to put dialog->exec();"
+
+
+*/
